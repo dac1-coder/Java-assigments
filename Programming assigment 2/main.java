@@ -1,79 +1,36 @@
 import java.util.Scanner;
 
-public class main {
-public static void main(String[] args){
-Scanner s = new Scanner(System.in);
-String len = s.nextLine();
-Scanner sc = new Scanner(len);
-Scanner sca = new Scanner(len);
-int num = 0;
-while (sc.hasNextInt()){
-sc.nextInt();
-num++;
-        }
+public class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
 
-int[][] input = new int[num][2];
+        int hubx = s.nextInt();
+        int huby = s.nextInt();
 
-int i = 0;
-while (sca.hasNextInt()) {
-input[i][0] = sca.nextInt();
-input[i][1] = sca.nextInt();
-i++;
-        }
+        long closest = Long.MAX_VALUE;
+        long nextClosest = Long.MAX_VALUE;
+        int closestCity = 0;
+        int nextCity = 0;
+        int city = 1;
 
-int hubx = input[0][0];
-int huby = input[0][1];
+        while (s.hasNextInt()) {
+            long dx = hubx - s.nextInt();
+            long dy = huby - s.nextInt();
+            long d = dx * dx + dy * dy;
 
-long closest = 100000;
-long nextClosest = 100000;
-int city = 0;
-
-
-for (int c = 1; c < num/2; c++){
-int comparex = input[c][0];
-int comparey = input[c][1];
-
-int pone = (hubx - comparex) * (hubx - comparex);
-int ptwo = (huby - comparey) * (huby - comparey);
-int pthree = pone + ptwo;
-long distance = sqrt(pthree);
-
-if (distance < closest){
-nextClosest = closest;
-closest = distance;
+            if (d < closest) {
+                nextClosest = closest;
+                nextCity = closestCity;
+                closest = d;
+                closestCity = city;
+            } else if (d < nextClosest) {
+                nextClosest = d;
+                nextCity = city;
             }
-
-else if (distance < nextClosest){
-nextClosest = distance;
-            }
-
+            city++;
         }
-System.out.println(nextClosest);
+
+        System.out.println(nextCity);
+        s.close();
     }
-
-public static long sqrt(int y) {
-long min = 1;
-long max = 55108;
-
-while (min <= max) {
-long mid = (max + min) / 2;
-long result = (mid * mid);
-
-if (result <= y){
-min = mid + 1;
-            }
-
-if (result > y){
-max = mid - 1;
-            }
-
-        }
-
-long x = min - 1;
-
-return x;
-
-    }
-
 }
-
