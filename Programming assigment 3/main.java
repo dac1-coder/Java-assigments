@@ -36,7 +36,7 @@ public class main {
         for (int i = 0; i < words.length; i++){
             if (!used[i] && target.startsWith(words[i], pos)) {
                 used[i] = true;
-                rec(words[i], pos + words[i].length(), used, words);
+                rec(target, pos + words[i].length(), used, words);
                 used[i] = false;
 
             }
